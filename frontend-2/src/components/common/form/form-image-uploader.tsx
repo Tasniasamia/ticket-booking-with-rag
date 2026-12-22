@@ -1,6 +1,7 @@
 "use client";
 
-import { get, useController, useFormContext } from "react-hook-form";
+import { useController, useFormContext } from "react-hook-form";
+import { fieldErrorMessage } from "./field-error";
 import { FormField } from "./form-field";
 import {
   ImageUploader,
@@ -39,7 +40,7 @@ export function FormImageUploader({
     field: { value, onChange, onBlur },
   } = useController({ name, control });
 
-  const error = get(errors, name)?.message as string | undefined;
+  const error = fieldErrorMessage(errors, name);
 
   return (
     <FormField label={label} htmlFor={name} error={error}>

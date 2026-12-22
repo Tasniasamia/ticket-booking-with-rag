@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect } from "react";
-import { get, useFormContext, useWatch } from "react-hook-form";
+import { useFormContext, useWatch } from "react-hook-form";
+import { fieldErrorMessage } from "./field-error";
 import { FormField } from "./form-field";
 import { PasswordInput } from "./password-input";
 
@@ -19,7 +20,7 @@ type Props = Omit<React.ComponentProps<"input">, "name" | "id" | "type"> & {
 
 export function FormPassword({ name, label, matchWith, ...rest }: Props) {
   const { register, control, trigger, getValues, formState: { errors } } = useFormContext();
-  const error = get(errors, name)?.message as string | undefined;
+  const error = fieldErrorMessage(errors, name);
 
   // যে field এর সাথে মেলাতে হবে সেটা বদলালে এই field আবার validate করো
   const target = useWatch({ control, name: matchWith ?? name });

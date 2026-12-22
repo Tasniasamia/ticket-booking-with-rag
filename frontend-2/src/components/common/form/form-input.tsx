@@ -1,6 +1,7 @@
 "use client";
 
-import { get, useFormContext, type RegisterOptions } from "react-hook-form";
+import { useFormContext, type RegisterOptions } from "react-hook-form";
+import { fieldErrorMessage } from "./field-error";
 import { cn } from "@/lib/utils";
 import { FormField } from "./form-field";
 import { inputClass } from "./styles";
@@ -37,7 +38,7 @@ export function FormInput({
     register,
     formState: { errors },
   } = useFormContext();
-  const error = get(errors, name)?.message as string | undefined;
+  const error = fieldErrorMessage(errors, name);
 
   const registerOpts = {
     ...(type === "number" && {

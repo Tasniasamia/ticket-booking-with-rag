@@ -1,6 +1,7 @@
 "use client";
 
-import { get, useFormContext, type RegisterOptions } from "react-hook-form";
+import { useFormContext, type RegisterOptions } from "react-hook-form";
+import { fieldErrorMessage } from "./field-error";
 import { cn } from "@/lib/utils";
 import { FormField } from "./form-field";
 import { inputClass } from "./styles";
@@ -14,7 +15,7 @@ type Props = Omit<React.ComponentProps<"textarea">, "name" | "id"> & {
 /** FormInput এর মতোই, তবে বহু লাইনের লেখার জন্য। */
 export function FormTextarea({ name, label, options, className, rows = 3, ...rest }: Props) {
   const { register, formState: { errors } } = useFormContext();
-  const error = get(errors, name)?.message as string | undefined;
+  const error = fieldErrorMessage(errors, name);
 
   return (
     <FormField label={label} htmlFor={name} error={error}>

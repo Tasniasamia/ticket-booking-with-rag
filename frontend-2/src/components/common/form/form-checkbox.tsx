@@ -1,6 +1,7 @@
 "use client";
 
-import { get, useController, useFormContext } from "react-hook-form";
+import { useController, useFormContext } from "react-hook-form";
+import { fieldErrorMessage } from "./field-error";
 
 type Props = {
   name: string;
@@ -27,7 +28,7 @@ type Props = {
 export function FormCheckbox({ name, value, label, children }: Props) {
   const { control, formState: { errors } } = useFormContext();
   const { field: { value: current, onChange, onBlur, ref } } = useController({ name, control });
-  const error = get(errors, name)?.message as string | undefined;
+  const error = fieldErrorMessage(errors, name);
 
   const isGroup = value !== undefined;
   const list: string[] = Array.isArray(current) ? current : [];

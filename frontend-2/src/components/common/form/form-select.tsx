@@ -2,7 +2,8 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import { ChevronDown, Check } from "lucide-react";
-import { get, useController, useFormContext } from "react-hook-form";
+import { useController, useFormContext } from "react-hook-form";
+import { fieldErrorMessage } from "./field-error";
 import { cn } from "@/lib/utils";
 import { FormField } from "./form-field";
 import { inputClass } from "./styles";
@@ -25,7 +26,7 @@ type Props = {
 export function FormSelect({ name, label, options, placeholder = "Select an option", disabled }: Props) {
   const { control, formState: { errors } } = useFormContext();
   const { field: { value, onChange, onBlur, ref } } = useController({ name, control });
-  const error = get(errors, name)?.message as string | undefined;
+  const error = fieldErrorMessage(errors, name);
 
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(0);

@@ -1,7 +1,8 @@
 "use client";
 
 import OtpInput from "react-otp-input";
-import { get, useController, useFormContext } from "react-hook-form";
+import { useController, useFormContext } from "react-hook-form";
+import { fieldErrorMessage } from "./field-error";
 import { OTP_LENGTH } from "@/lib/constants";
 import { FormField } from "./form-field";
 
@@ -23,7 +24,7 @@ const boxClass =
 export function FormOtp({ name = "otp", label = "Verification code", length = OTP_LENGTH }: Props) {
   const { control, formState: { errors } } = useFormContext();
   const { field: { value, onChange, onBlur } } = useController({ name, control, defaultValue: "" });
-  const error = get(errors, name)?.message as string | undefined;
+  const error = fieldErrorMessage(errors, name);
 
   return (
     <FormField label={label} htmlFor={name} error={error}>

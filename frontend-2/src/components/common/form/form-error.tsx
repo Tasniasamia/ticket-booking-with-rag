@@ -1,6 +1,7 @@
 "use client";
 
-import { get, useFormContext } from "react-hook-form";
+import { useFormContext } from "react-hook-form";
+import { fieldErrorMessage } from "./field-error";
 
 /**
  * কোনো field এর error আলাদা জায়গায় দেখাতে।
@@ -8,7 +9,7 @@ import { get, useFormContext } from "react-hook-form";
  */
 export function FormError({ name }: { name: string }) {
   const { formState: { errors } } = useFormContext();
-  const error = get(errors, name)?.message as string | undefined;
+  const error = fieldErrorMessage(errors, name);
   if (!error) return null;
   return <p id={`${name}-error`} role="alert" className="mt-1.5 text-sm text-red-500">{error}</p>;
 }
