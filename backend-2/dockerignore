@@ -1,0 +1,11 @@
+.git
+.gitignore
+*.md
+.env
+.env.*
+!.env.rag.example
+tmp
+bin
+*.exe
+*.test
+.air.toml
