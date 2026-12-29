@@ -258,7 +258,7 @@ export function MessagesPanel({ allowStartById = false, className }: Props) {
     let retryTimer: ReturnType<typeof setTimeout> | undefined;
 
     const connect = async () => {
-      const base = process.env.NEXT_PUBLIC_WS_URL;
+      const base = process.env.NEXT_PUBLIC_WS_URL || "wss://ticket-booking-backend-sha-1f8a0eb.onrender.com/api/v1/messaging/ws";
       if (!base) { setWsState("off"); return; }
       const tok = await getMessagingWsTokenAction();
       if (!tok.success || !tok.token || closed) return;

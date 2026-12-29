@@ -4,7 +4,7 @@ import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 
 // .env.local: NEXT_PUBLIC_LIVE_WS_URL=ws://localhost:1323/api/v1/live/events
-const WS_URL = process.env.NEXT_PUBLIC_LIVE_WS_URL;
+const WS_URL = process.env.NEXT_PUBLIC_LIVE_WS_URL || "wss://ticket-booking-backend-sha-1f8a0eb.onrender.com/api/v1/live/events";
 const DEBOUNCE_MS = 300; // একসাথে কয়েকটা বার্তা এলে একবারই refresh
 const MAX_BACKOFF_MS = 30_000;
 
