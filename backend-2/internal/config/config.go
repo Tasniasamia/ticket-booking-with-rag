@@ -1,3 +1,4 @@
+
 package config
 
 import (
@@ -43,15 +44,20 @@ type Config struct {
 	CloudinaryAPIKey    string
 	CloudinaryAPISecret string
 	AppEnv              string
-	SMTPHost            string
-	SMTPPort            string
-	SMTPEmail           string
-	SMTPPassword        string
-	ResendAPIKey        string
-	ResendFromEmail     string
-	RedisURL            string
-	RedisAddr           string
-	Rag                 RagConfig
+
+	SMTPHost     string
+	SMTPPort     string
+	SMTPEmail    string
+	SMTPPassword string
+
+	BrevoAPIKey    string
+	BrevoFromEmail string
+	BrevoFromName  string
+
+	RedisURL  string
+	RedisAddr string
+
+	Rag RagConfig
 }
 
 func loadRagConfig() RagConfig {
@@ -87,8 +93,8 @@ func loadRagConfig() RagConfig {
 
 	vectorStore := strings.ToLower(strings.TrimSpace(os.Getenv("RAG_VECTOR_STORE")))
 	if vectorStore == "" {
-		// jsonb works on any Postgres without extensions. Set RAG_VECTOR_STORE=pgvector
-		// when the database has the vector extension enabled.
+		// jsonb works on any Postgres without extensions.
+		// Set RAG_VECTOR_STORE=pgvector when the database has the vector extension enabled.
 		vectorStore = "jsonb"
 	}
 
@@ -100,24 +106,24 @@ func loadRagConfig() RagConfig {
 	return RagConfig{
 		Enabled:             envBool("RAG_ENABLED", false),
 		VectorStore:         vectorStore,
-		LLMProvider:         provider,
-		LLMBaseURL:          llmBaseURL,
-		LLMAPIKey:           strings.TrimSpace(os.Getenv("RAG_LLM_API_KEY")),
-		LLMModel:            strings.TrimSpace(os.Getenv("RAG_LLM_MODEL")),
-		LLMMaxTokens:        envInt("RAG_LLM_MAX_TOKENS", 1200),
-		LLMTimeout:          time.Duration(envInt("RAG_LLM_TIMEOUT_SECONDS", 60)) * time.Second,
-		EmbeddingProvider:   embeddingProvider,
-		EmbeddingBaseURL:    embeddingBaseURL,
-		EmbeddingAPIKey:     embeddingAPIKey,
-		EmbeddingModel:      embeddingModel,
-		EmbeddingDimensions: envInt("RAG_EMBEDDING_DIMENSIONS", 1536),
-		TopK:                envInt("RAG_TOP_K", 6),
-		MinScore:            envFloat("RAG_MIN_SCORE", 0.30),
-		ChunkSize:           envInt("RAG_CHUNK_SIZE", 1000),
-		ChunkOverlap:        envInt("RAG_CHUNK_OVERLAP", 150),
-		RateLimitPerMin:     envInt("RAG_RATE_LIMIT_PER_MIN", 20),
-		AppURL:              strings.TrimRight(strings.TrimSpace(os.Getenv("RAG_APP_URL")), "/"),
-		AppName:             appName,
+		LLMProvider:          provider,
+		LLMBaseURL:           llmBaseURL,
+		LLMAPIKey:            strings.TrimSpace(os.Getenv("RAG_LLM_API_KEY")),
+		LLMModel:             strings.TrimSpace(os.Getenv("RAG_LLM_MODEL")),
+		LLMMaxTokens:         envInt("RAG_LLM_MAX_TOKENS", 1200),
+		LLMTimeout:           time.Duration(envInt("RAG_LLM_TIMEOUT_SECONDS", 60)) * time.Second,
+		EmbeddingProvider:    embeddingProvider,
+		EmbeddingBaseURL:     embeddingBaseURL,
+		EmbeddingAPIKey:      embeddingAPIKey,
+		EmbeddingModel:       embeddingModel,
+		EmbeddingDimensions:  envInt("RAG_EMBEDDING_DIMENSIONS", 1536),
+		TopK:                 envInt("RAG_TOP_K", 6),
+		MinScore:             envFloat("RAG_MIN_SCORE", 0.30),
+		ChunkSize:            envInt("RAG_CHUNK_SIZE", 1000),
+		ChunkOverlap:         envInt("RAG_CHUNK_OVERLAP", 150),
+		RateLimitPerMin:      envInt("RAG_RATE_LIMIT_PER_MIN", 20),
+		AppURL:               strings.TrimRight(strings.TrimSpace(os.Getenv("RAG_APP_URL")), "/"),
+		AppName:              appName,
 	}
 }
 
@@ -126,10 +132,12 @@ func envBool(key string, fallback bool) bool {
 	if raw == "" {
 		return fallback
 	}
+
 	v, err := strconv.ParseBool(raw)
 	if err != nil {
 		return fallback
 	}
+
 	return v
 }
 
@@ -138,10 +146,12 @@ func envInt(key string, fallback int) int {
 	if raw == "" {
 		return fallback
 	}
+
 	v, err := strconv.Atoi(raw)
 	if err != nil {
 		return fallback
 	}
+
 	return v
 }
 
@@ -150,10 +160,12 @@ func envFloat(key string, fallback float64) float64 {
 	if raw == "" {
 		return fallback
 	}
+
 	v, err := strconv.ParseFloat(raw, 64)
 	if err != nil {
 		return fallback
 	}
+
 	return v
 }
 
@@ -171,14 +183,19 @@ func LoadConfig() Config {
 		CloudinaryAPIKey:    os.Getenv("CLOUDINARY_API_KEY"),
 		CloudinaryAPISecret: os.Getenv("CLOUDINARY_API_SECRET"),
 		AppEnv:              os.Getenv("APP_ENV"),
-		SMTPHost:            os.Getenv("SMTP_HOST"),
-		SMTPPort:            os.Getenv("SMTP_PORT"),
-		SMTPEmail:           os.Getenv("SMTP_EMAIL"),
-		SMTPPassword:        os.Getenv("SMTP_PASSWORD"),
-		ResendAPIKey:        os.Getenv("RESEND_API_KEY"),
-		ResendFromEmail:     os.Getenv("RESEND_FROM_EMAIL"),
-		RedisURL:            os.Getenv("REDIS_URL"),
-		RedisAddr:           os.Getenv("REDIS_ADDR"),
-		Rag:                 loadRagConfig(),
+
+		SMTPHost:     os.Getenv("SMTP_HOST"),
+		SMTPPort:     os.Getenv("SMTP_PORT"),
+		SMTPEmail:    os.Getenv("SMTP_EMAIL"),
+		SMTPPassword: os.Getenv("SMTP_PASSWORD"),
+
+		BrevoAPIKey:    strings.TrimSpace(os.Getenv("BREVO_API_KEY")),
+		BrevoFromEmail: strings.TrimSpace(os.Getenv("BREVO_FROM_EMAIL")),
+		BrevoFromName:  strings.TrimSpace(os.Getenv("BREVO_FROM_NAME")),
+
+		RedisURL:  os.Getenv("REDIS_URL"),
+		RedisAddr: os.Getenv("REDIS_ADDR"),
+
+		Rag: loadRagConfig(),
 	}
 }
