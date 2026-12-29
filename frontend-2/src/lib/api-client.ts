@@ -1,7 +1,7 @@
 import axios from "axios";
 import { getToken } from "./session";
 
-const baseURL = process.env.NEXT_PUBLIC_API_URL; 
+const baseURL = process.env.NEXT_PUBLIC_API_URL || "https://ticket-booking-backend-sha-1f8a0eb.onrender.com/api/v1"; 
 console.log("API BASE URL:", baseURL);
 
 export const publicApi = axios.create({ baseURL, timeout: 60000 });
